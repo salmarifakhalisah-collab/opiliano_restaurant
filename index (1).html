@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Opiliano Restaurant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <!-- CSS TERPISAH -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="mode-home">
+
+
+  <!-- =============================================
+       HALAMAN UTAMA (retauranAwal.html)
+  ============================================= -->
+  <div id="app-home" class="app-page active">
+
+    <nav>
+      <div class="logo-text">
+        <h1>OPILIANNO RESTAURANT</h1>
+        <p>Opi Foods 'n Drinks Dusun OKUS Hama ibu kabupaten muara dua</p>
+      </div>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#location">Location</a></li>
+        <li id="authArea" class="auth-area-li">
+          <!-- Tampil saat belum login -->
+          <a href="login.html" id="auth-login-link" class="nav-login-btn">
+            <svg class="user-icon" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 4-6 8-6s8 2 8 6"/>
+            </svg>
+            Login
+          </a>
+          <!-- Tampil saat sudah login -->
+          <div id="user-dropdown-wrap" class="user-dropdown-wrap" style="display:none;">
+            <button class="user-dropdown-btn" id="user-dropdown-btn">
+              <div class="user-avatar-mini" id="user-avatar-mini">U</div>
+              <span id="user-display-name">User</span>
+              <svg class="chevron-icon" viewBox="0 0 20 20" fill="none">
+                <path d="M5 7l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="user-dropdown-menu" id="user-dropdown-menu">
+              <div class="dropdown-user-info">
+                <div class="dropdown-avatar" id="dropdown-avatar">U</div>
+                <div>
+                  <div class="dropdown-name" id="dropdown-name">User</div>
+                  <div class="dropdown-email" id="dropdown-email">user@email.com</div>
+                </div>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button class="dropdown-item" id="btn-switch-account">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Ganti Akun
+              </button>
+              <button class="dropdown-item dropdown-item-danger" id="btn-logout-nav">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path d="M13 3h3a1 1 0 011 1v12a1 1 0 01-1 1h-3M9 14l4-4-4-4M13 10H4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Keluar Akun
+              </button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h2>Welcome to Opiliano Restaurant</h2>
+      <div class="hero-buttons">
+        <a href="reservation.html" class="btn">RESERVATION</a>
+        <a href="menu.html" class="btn">VIEW MENU</a>
+        <a href="Tracking" class="btn">TRACKING</a>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5">
+        <img src="https://images.unsplash.com/photo-1528605248644-14dd04022da1">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836">
+        <img src="https://s3.amazonaws.com/a.storyblok.com/f/116532/1200x800/58c1e82ffd/la-gioia-milan.jpg">
+        <img src="https://www.chiantiosteriatoscana.it/wp-content/uploads/2017/12/DL_4954-scaled.jpg">
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <h2>Contact</h2>
+      <div class="item">
+        <h3>Phone</h3>
+        <p>Online Reservations<br>
+        0 800 555 44 11<br>
+        0 800 555 40 11</p>
+      </div>
+      <div class="item">
+        <h3>Email</h3>
+        <p>opiliano@email.com</p>
+      </div>
+      <div class="item">
+        <h3>Instagram</h3>
+        <p>@opiliano_restaurant</p>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location" class="section">
+      <h2>Location</h2>
+      <iframe
+        src="https://maps.google.com/maps?q=palembang&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        width="100%" height="300" style="border:0;">
+      </iframe>
+    </section>
+
+    <footer>
+      <p>© 2026 Opiliano Restaurant</p>
+    </footer>
+
+  </div><!-- end app-home -->
+
+
+  <!-- =============================================
+       HALAMAN AUTH (login.html)
+  ============================================= -->
+  <div id="app-auth" class="app-page">
+
+    <div class="ember-bg">
+      <div class="ember-layer"></div>
+      <div class="grain-overlay"></div>
+    </div>
+
+    <div class="page-wrapper" id="page-wrapper">
+
+      <!-- LOGIN PAGE -->
+      <div class="page active" id="page-login">
+        <div class="card-container">
+
+          <div class="brand">
+            <div class="brand-icon">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="flameGrad" x1="18" y1="3" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#E8A74A"/>
+                    <stop offset="1" stop-color="#C7653A"/>
+                  </linearGradient>
+                  <linearGradient id="innerFlame" x1="18" y1="12" x2="18" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#fff" stop-opacity="0.9"/>
+                    <stop offset="1" stop-color="#E8A74A" stop-opacity="0.4"/>
+                  </linearGradient>
+                </defs>
+                <path d="M18 3C18 3 10 12 10 20a8 8 0 0016 0C26 12 18 3 18 3z" fill="url(#flameGrad)"/>
+                <path d="M18 12C18 12 14 17 14 21a4 4 0 008 0C22 17 18 12 18 12z" fill="url(#innerFlame)"/>
+              </svg>
+            </div>
+            <span class="brand-name">Opiliano Restaurant</span>
+          </div>
+
+          <div class="card-header">
+            <h1>Selamat datang</h1>
+            <p>Masuk ke akun Anda untuk melanjutkan</p>
+          </div>
+
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                  <path d="M3 5h14M3 5v10h14V5M3 5l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input type="email" id="login-email" placeholder="nama@email.com" autocomplete="email"/>
+              </div>
+              <span class="error-msg" id="login-email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="login-password">Kata Sandi</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                  <rect x="4" y="8" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M7 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <input type="password" id="login-password" placeholder="••••••••" autocomplete="current-password"/>
+                <button type="button" class="toggle-pw" data-target="login-password" aria-label="Tampilkan kata sandi">
+                  <svg class="eye-icon" viewBox="0 0 20 20" fill="none">
+                    <path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </button>
+              </div>
+              <span class="error-msg" id="login-password-error"></span>
+            </div>
+
+            <div class="form-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="remember-me"/>
+                <span class="checkmark"></span>
+                Ingat saya
+              </label>
+              <a href="#" class="forgot-link">Lupa kata sandi?</a>
+            </div>
+
+            <button type="submit" class="btn-primary" id="login-btn">
+              <span class="btn-text">Masuk</span>
+              <div class="btn-loader" hidden>
+                <div class="spinner"></div>
+              </div>
+            </button>
+          </form>
+
+          <div class="divider"><span>atau</span></div>
+
+          <p class="switch-text">
+            Belum punya akun?
+            <a href="#" class="switch-link" data-goto="register">Daftar sekarang</a>
+          </p>
+
+          <div class="toast" id="login-toast"></div>
+        </div>
+      </div><!-- end page-login -->
+
+      <!-- REGISTER PAGE -->
+      <div class="page" id="page-register">
+        <div class="card-container">
+
+          <div class="brand">
+            <div class="brand-icon">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="flameGrad2" x1="18" y1="3" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#E8A74A"/>
+                    <stop offset="1" stop-color="#C7653A"/>
+                  </linearGradient>
+                  <linearGradient id="innerFlame2" x1="18" y1="12" x2="18" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#fff" stop-opacity="0.9"/>
+                    <stop offset="1" stop-color="#E8A74A" stop-opacity="0.4"/>
+                  </linearGradient>
+                </defs>
+                <path d="M18 3C18 3 10 12 10 20a8 8 0 0016 0C26 12 18 3 18 3z" fill="url(#flameGrad2)"/>
+                <path d="M18 12C18 12 14 17 14 21a4 4 0 008 0C22 17 18 12 18 12z" fill="url(#innerFlame2)"/>
+              </svg>
+            </div>
+            <span class="brand-name">Opiliano Restaurant</span>
+          </div>
+
+          <div class="card-header">
+            <h1>Buat akun baru</h1>
+            <p>Bergabunglah dan mulai perjalanan Anda</p>
+          </div>
+
+          <form class="auth-form" id="register-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reg-firstname">Nama Depan</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M3 17c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <input type="text" id="reg-firstname" placeholder="John" autocomplete="given-name"/>
+                </div>
+                <span class="error-msg" id="reg-firstname-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="reg-lastname">Nama Belakang</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                    <circle cx="10" cy="7" r="3" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M3 17c0-3.3 3.1-6 7-6s7 2.7 7 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                  </svg>
+                  <input type="text" id="reg-lastname" placeholder="Doe" autocomplete="family-name"/>
+                </div>
+                <span class="error-msg" id="reg-lastname-error"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                  <path d="M3 5h14M3 5v10h14V5M3 5l7 7 7-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <input type="email" id="reg-email" placeholder="nama@email.com" autocomplete="email"/>
+              </div>
+              <span class="error-msg" id="reg-email-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-password">Kata Sandi</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                  <rect x="4" y="8" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M7 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <input type="password" id="reg-password" placeholder="Min. 8 karakter" autocomplete="new-password"/>
+                <button type="button" class="toggle-pw" data-target="reg-password" aria-label="Tampilkan kata sandi">
+                  <svg class="eye-icon" viewBox="0 0 20 20" fill="none">
+                    <path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="strength-bar" id="strength-bar">
+                <div class="strength-fill" id="strength-fill"></div>
+              </div>
+              <span class="strength-label" id="strength-label"></span>
+              <span class="error-msg" id="reg-password-error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="reg-confirm">Konfirmasi Kata Sandi</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 20 20" fill="none">
+                  <rect x="4" y="8" width="12" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M7 8V6a3 3 0 016 0v2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <input type="password" id="reg-confirm" placeholder="Ulangi kata sandi" autocomplete="new-password"/>
+                <button type="button" class="toggle-pw" data-target="reg-confirm" aria-label="Tampilkan kata sandi">
+                  <svg class="eye-icon" viewBox="0 0 20 20" fill="none">
+                    <path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/>
+                    <circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+                  </svg>
+                </button>
+              </div>
+              <span class="error-msg" id="reg-confirm-error"></span>
+            </div>
+
+            <label class="checkbox-label terms-label">
+              <input type="checkbox" id="agree-terms"/>
+              <span class="checkmark"></span>
+              Saya menyetujui <a href="#" class="switch-link">Syarat &amp; Ketentuan</a>
+            </label>
+            <span class="error-msg" id="reg-terms-error"></span>
+
+            <button type="submit" class="btn-primary" id="register-btn">
+              <span class="btn-text">Buat Akun</span>
+              <div class="btn-loader" hidden>
+                <div class="spinner"></div>
+              </div>
+            </button>
+          </form>
+
+          <div class="divider"><span>atau</span></div>
+
+          <p class="switch-text">
+            Sudah punya akun?
+            <a href="#" class="switch-link" data-goto="login">Masuk di sini</a>
+          </p>
+
+          <div class="toast" id="register-toast"></div>
+        </div>
+      </div><!-- end page-register -->
+
+      <!-- DASHBOARD PAGE -->
+      <div class="page" id="page-dashboard">
+        <div class="dashboard-container">
+          <div class="dash-brand">
+            <div class="brand-icon small">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="fg3" x1="18" y1="3" x2="18" y2="30" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#E8A74A"/><stop offset="1" stop-color="#C7653A"/>
+                  </linearGradient>
+                  <linearGradient id="if3" x1="18" y1="12" x2="18" y2="26" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#fff" stop-opacity="0.9"/><stop offset="1" stop-color="#E8A74A" stop-opacity="0.4"/>
+                  </linearGradient>
+                </defs>
+                <path d="M18 3C18 3 10 12 10 20a8 8 0 0016 0C26 12 18 3 18 3z" fill="url(#fg3)"/>
+                <path d="M18 12C18 12 14 17 14 21a4 4 0 008 0C22 17 18 12 18 12z" fill="url(#if3)"/>
+              </svg>
+            </div>
+            <span class="brand-name">Opiliano Restaurant</span>
+          </div>
+
+          <div class="dash-welcome">
+            <div class="welcome-badge">✦ Berhasil Masuk</div>
+            <h2 id="dash-greeting">Selamat datang!</h2>
+            <p id="dash-email-display"></p>
+          </div>
+
+          <div class="dash-card">
+            <div class="dash-avatar" id="dash-avatar"></div>
+            <div class="dash-info">
+              <span class="info-label">Nama Lengkap</span>
+              <span class="info-value" id="dash-name">—</span>
+            </div>
+            <div class="dash-info">
+              <span class="info-label">Email</span>
+              <span class="info-value" id="dash-email">—</span>
+            </div>
+            <div class="dash-info">
+              <span class="info-label">Status Akun</span>
+              <span class="info-value status-active">● Aktif</span>
+            </div>
+          </div>
+
+          <button class="btn-secondary" id="logout-btn">Keluar dari akun</button>
+          <a href="retauranAwal.html">Kembali ke Halaman Utama</a>
+        </div>
+      </div><!-- end page-dashboard -->
+
+    </div><!-- end page-wrapper -->
+
+  </div><!-- end app-auth -->
+
+
+  <!-- =============================================
+       HALAMAN RESERVASI (reservation.html)
+  ============================================= -->
+  <div id="app-reservation" class="app-page">
+
+    <div class="container">
+      <h1>Reservasi Meja</h1>
+      <p class="subtitle">Silakan isi data reservasi Anda</p>
+
+      <form id="formReservasi">
+        <label>Nama</label>
+        <input type="text" id="nama" required>
+
+        <label>Tanggal</label>
+        <input type="date" id="tanggal" required>
+
+        <label>Jam</label>
+        <input type="time" id="jam" required>
+
+        <label>Jumlah Orang</label>
+        <input type="number" id="orang" min="1" required>
+
+        <label>Special Request</label>
+        <textarea id="request" placeholder="Contoh: meja dekat jendela, ulang tahun, dll"></textarea>
+
+        <button type="submit" class="btn-submit">Reservasi</button>
+      </form>
+
+      <div class="btn-group">
+        <button class="btn-back" onclick="history.back()">← Kembali</button>
+      </div>
+    </div>
+
+  </div><!-- end app-reservation -->
+
+
+  <!-- =============================================
+       HALAMAN MENU (menu.html) — BARU
+  ============================================= -->
+  <div id="app-menu" class="app-page">
+
+    <!-- Navbar Menu -->
+    <div class="menu-nav">
+      <h1>OPILIANNO RESTAURANT</h1>
+      <a href="retauranAwal.html">← Kembali ke Home</a>
+    </div>
+
+    <!-- Hero Menu -->
+    <div class="menu-hero">
+      <h2>Menu Kami</h2>
+      <p>Sajian terbaik pilihan chef kami, disiapkan dengan bahan segar setiap hari</p>
+    </div>
+
+    <!-- Tab Filter -->
+    <div class="menu-tabs">
+      <button class="menu-tab active" data-filter="all">Semua</button>
+      <button class="menu-tab" data-filter="food">🍽 Makanan</button>
+      <button class="menu-tab" data-filter="drink">🥤 Minuman</button>
+    </div>
+
+    <!-- Menu Section -->
+    <div class="menu-section">
+
+      <!-- MAKANAN -->
+      <div class="menu-category" data-category="food">
+        <h3 class="menu-category-title">Makanan</h3>
+        <div class="menu-category-line"></div>
+        <div class="menu-grid">
+
+          <!-- Makanan 1 -->
+          <div class="menu-card">
+            <img class="menu-card-img"
+              src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=300&fit=crop"
+              alt="Nasi Goreng Opiliano">
+            <div class="menu-card-body">
+              <span class="menu-card-badge badge-food">Signature</span>
+              <div class="menu-card-name">Nasi Goreng Opiliano</div>
+              <div class="menu-card-desc">Nasi goreng spesial dengan bumbu rempah khas, telur mata sapi, ayam suwir, dan kerupuk udang.</div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">Rp 35.000</span>
+                <button class="menu-card-order" onclick="orderMenu('Nasi Goreng Opiliano')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Makanan 2 -->
+          <div class="menu-card">
+            <img class="menu-card-img"
+              src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&h=300&fit=crop"
+              alt="Ayam Bakar Madu">
+            <div class="menu-card-body">
+              <span class="menu-card-badge badge-food">Best Seller</span>
+              <div class="menu-card-name">Ayam Bakar Madu</div>
+              <div class="menu-card-desc">Ayam kampung pilihan dimarinasi semalam, dibakar dengan olesan madu dan kecap manis pilihan.</div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">Rp 48.000</span>
+                <button class="menu-card-order" onclick="orderMenu('Ayam Bakar Madu')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Makanan 3 -->
+          <div class="menu-card">
+            <img class="menu-card-img"
+              src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&h=300&fit=crop"
+              alt="Steak Tenderloin">
+            <div class="menu-card-body">
+              <span class="menu-card-badge badge-food">Premium</span>
+              <div class="menu-card-name">Steak Tenderloin</div>
+              <div class="menu-card-desc">Daging sapi tenderloin grade A, dimasak medium-well, disajikan dengan kentang panggang dan saus mushroom.</div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">Rp 120.000</span>
+                <button class="menu-card-order" onclick="orderMenu('Steak Tenderloin')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Makanan 4 -->
+          <div class="menu-card">
+            <img class="menu-card-img"
+              src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop"
+              alt="Pasta Carbonara">
+            <div class="menu-card-body">
+              <span class="menu-card-badge badge-food">Chef's Pick</span>
+              <div class="menu-card-name">Pasta Carbonara</div>
+              <div class="menu-card-desc">Pasta spaghetti dengan saus krim telur, bacon renyah, parmesan asli, dan taburan lada hitam segar.</div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">Rp 65.000</span>
+                <button class="menu-card-order" onclick="orderMenu('Pasta Carbonara')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- end makanan -->
+
+      <div class="menu-divider"></div>
+
+      <!-- MINUMAN -->
+      <div class="menu-category" data-category="drink">
+        <h3 class="menu-category-title">Minuman</h3>
+        <div class="menu-category-line"></div>
+        <div class="menu-grid">
+
+          <!-- Minuman 1 -->
+          <div class="menu-card">
+            <img class="menu-card-img"
+              src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&h=300&fit=crop"
+              alt="Opi Signature Coffee">
+            <div class="menu-card-body">
+              <span class="menu-card-badge badge-drink">Signature</span>
+              <div class="menu-card-name">Opi Signature Coffee</div>
+              <div class="menu-card-desc">Blend kopi arabika dan robusta pilihan, diseduh dengan metode pour-over dan disajikan hangat atau dingin.</div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">Rp 28.000</span>
+                <button class="menu-card-order" onclick="orderMenu('Opi Signature Coffee')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minuman 2 -->
+          <div class="menu-card">
+            <img class="menu-card-img"
+              src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop"
+              alt="Jus Mangga Segar">
+            <div class="menu-card-body">
+              <span class="menu-card-badge badge-drink">Segar</span>
+              <div class="menu-card-name">Jus Mangga Segar</div>
+              <div class="menu-card-desc">Jus mangga harum manis 100% buah asli tanpa pengawet, disajikan dingin dengan es batu pilihan.</div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">Rp 22.000</span>
+                <button class="menu-card-order" onclick="orderMenu('Jus Mangga Segar')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minuman 3 -->
+          <div class="menu-card">
+            <img class="menu-card-img"
+              src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop"
+              alt="Matcha Latte">
+            <div class="menu-card-body">
+              <span class="menu-card-badge badge-drink">Favorit</span>
+              <div class="menu-card-name">Matcha Latte</div>
+              <div class="menu-card-desc">Matcha grade premium dari Jepang dicampur susu oat creamy, bisa dipesan panas atau dingin sesuai selera.</div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">Rp 32.000</span>
+                <button class="menu-card-order" onclick="orderMenu('Matcha Latte')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minuman 4 -->
+          <div class="menu-card">
+            <img class="menu-card-img"
+              src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&h=300&fit=crop"
+              alt="Lemon Mint Cooler">
+            <div class="menu-card-body">
+              <span class="menu-card-badge badge-drink">Best Seller</span>
+              <div class="menu-card-name">Lemon Mint Cooler</div>
+              <div class="menu-card-desc">Minuman segar perpaduan jeruk lemon asli, daun mint segar, madu, dan soda ringan yang menyegarkan.</div>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">Rp 25.000</span>
+                <button class="menu-card-order" onclick="orderMenu('Lemon Mint Cooler')">Pesan</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div><!-- end minuman -->
+
+    </div><!-- end menu-section -->
+
+    <div class="menu-footer">
+      <p>© 2026 Opiliano Restaurant — Opi Foods 'n Drinks</p>
+    </div>
+
+  </div><!-- end app-menu -->
+
+
+  <!-- =============================================
+       HALAMAN TRACKING
+  ============================================= -->
+  <div id="app-tracking" class="app-page">
+
+    <div class="tracking-ember"></div>
+
+    <div class="tracking-wrap">
+
+      <div class="tracking-header">
+        <span class="brand-name">Opiliano Restaurant</span>
+        <h2>Status Reservasi</h2>
+        <p>Pantau status pemesanan meja Anda secara langsung</p>
+      </div>
+
+      <div class="tracking-card" id="tracking-card">
+
+        <div class="tracking-id-bar">
+          <div>
+            <div class="trk-label">Kode Reservasi</div>
+            <div class="trk-code" id="trk-code">—</div>
+          </div>
+          <div class="tracking-status-badge">
+            <span class="status-dot"></span>
+            <span id="trk-status-text">Dikonfirmasi</span>
+          </div>
+        </div>
+
+        <div class="tracking-steps">
+          <div class="steps-title">Progres Reservasi</div>
+
+          <div class="step-row">
+            <div class="step-col">
+              <div class="step-circle done" id="step-1">✓</div>
+              <div class="step-line done" id="line-1"></div>
+            </div>
+            <div class="step-content">
+              <h4>Reservasi Diterima</h4>
+              <p>Data reservasi Anda telah masuk ke sistem kami</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <div class="step-col">
+              <div class="step-circle active" id="step-2">2</div>
+              <div class="step-line" id="line-2"></div>
+            </div>
+            <div class="step-content">
+              <h4>Sedang Dikonfirmasi</h4>
+              <p>Tim kami sedang memverifikasi ketersediaan meja</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <div class="step-col">
+              <div class="step-circle" id="step-3">3</div>
+              <div class="step-line" id="line-3"></div>
+            </div>
+            <div class="step-content">
+              <h4 class="faded">Meja Disiapkan</h4>
+              <p>Meja dan setup khusus Anda sedang disiapkan</p>
+            </div>
+          </div>
+
+          <div class="step-row">
+            <div class="step-col">
+              <div class="step-circle" id="step-4">4</div>
+            </div>
+            <div class="step-content">
+              <h4 class="faded">Siap Menyambut Anda</h4>
+              <p>Meja Anda telah siap — selamat datang!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tracking-detail" id="tracking-detail">
+          <div class="detail-title">Detail Reservasi</div>
+          <div class="detail-grid" id="detail-grid"></div>
+        </div>
+
+        <div class="no-booking" id="no-booking" style="display:none;">
+          <div class="nb-icon">🍽️</div>
+          <h3>Belum Ada Reservasi</h3>
+          <p>Anda belum memiliki reservasi aktif.<br>Buat reservasi terlebih dahulu untuk mulai melacak.</p>
+        </div>
+
+      </div><!-- end tracking-card -->
+
+      <div class="tracking-actions">
+        <button class="trk-btn-home" id="trk-btn-home">← Halaman Utama</button>
+        <button class="trk-btn-reserve" id="trk-btn-reserve">+ Buat Reservasi</button>
+      </div>
+
+    </div><!-- end tracking-wrap -->
+
+  </div><!-- end app-tracking -->
+
+
+  <!-- =============================================
+       MODAL KONFIRMASI (Keluar / Ganti Akun)
+  ============================================= -->
+
+  <!-- Modal: Keluar Akun -->
+  <div class="modal-overlay" id="modal-logout">
+    <div class="modal-box">
+      <div class="modal-icon">🚪</div>
+      <div class="modal-title">Keluar dari Akun?</div>
+      <div class="modal-desc">Sesi Anda akan diakhiri. Anda perlu login kembali untuk mengakses fitur member.</div>
+      <div class="modal-actions">
+        <button class="modal-btn-cancel" id="modal-logout-cancel">Batal</button>
+        <button class="modal-btn-confirm modal-btn-danger" id="modal-logout-confirm">Ya, Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Ganti Akun -->
+  <div class="modal-overlay" id="modal-switch">
+    <div class="modal-box">
+      <div class="modal-icon">🔄</div>
+      <div class="modal-title">Ganti Akun?</div>
+      <div class="modal-desc">Anda akan keluar dari akun saat ini dan diarahkan ke halaman login untuk masuk dengan akun lain.</div>
+      <div class="modal-actions">
+        <button class="modal-btn-cancel" id="modal-switch-cancel">Batal</button>
+        <button class="modal-btn-confirm" id="modal-switch-confirm">Ya, Ganti Akun</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS TERPISAH -->
+  <script src="script.js"></script>
+
+</body>
+</html>
